@@ -1415,15 +1415,18 @@
       transform: translateY(0);
     }
 
-    /* --- LETTER FROM JATIN ALERT MODAL --- */
+    /* --- SOMETHING FOR YOU & LETTER FROM JATIN ALERT MODALS --- */
+    #something-for-you-modal,
     #jatin-letter-modal {
       background: rgba(255, 238, 247, 0.65);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
+    body.dark-theme #something-for-you-modal,
     body.dark-theme #jatin-letter-modal {
       background: rgba(20, 10, 30, 0.85);
     }
+    #something-for-you-modal .letter-modal-content,
     #jatin-letter-modal .letter-modal-content {
       background: #fffbfd;
       border: 3px solid #ff99cc;
@@ -1432,6 +1435,7 @@
       box-shadow: 0 20px 50px rgba(255, 102, 163, 0.25);
       background-image: none;
     }
+    body.dark-theme #something-for-you-modal .letter-modal-content,
     body.dark-theme #jatin-letter-modal .letter-modal-content {
       background: #23121b;
       border-color: #ff4d88;
@@ -1683,6 +1687,23 @@
     <div class="balloon"></div>
   </div>
 
+  <!-- Something For You Modal (Very First) -->
+  <div class="letter-modal-overlay" id="something-for-you-modal" style="z-index: 5100;">
+    <div class="letter-modal-content">
+      <div class="jatin-alert-icon">🌌</div>
+      <h2 class="jatin-alert-header">Something for You ✨</h2>
+      <div class="jatin-alert-body">
+        <p style="margin-top: 0; font-size: 16px; font-weight: 600;">Hey Cutie! 🥺</p>
+        <p>Before you see everything else, I made a little universe just for you — go take a peek first! 💖</p>
+      </div>
+      
+      <div class="jatin-button-group">
+        <a href="https://jatin110206.github.io/A-Little-Universe-for-Gonu/" target="_blank" rel="noopener noreferrer" class="btn-jatin-primary">Open Your Little Universe 🌌</a>
+        <button class="btn-jatin-secondary" onclick="closeSomethingForYouModal()">Continue 💖</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Letter from Jatin Modal Alert -->
   <div class="letter-modal-overlay" id="jatin-letter-modal" style="z-index: 5000;">
     <div class="letter-modal-content">
@@ -1703,7 +1724,6 @@
       </div>
       
       <div class="jatin-button-group">
-        <a href="https://jatin110206.github.io/A-Little-Universe-for-Gonu/" target="_blank" rel="noopener noreferrer" class="btn-jatin-primary">Something for You ✨</a>
         <a href="https://jatin110206.github.io/letter/" target="_blank" class="btn-jatin-primary" onclick="closeJatinModal()">Open Jatin's Letter 💌</a>
         <button class="btn-jatin-secondary" onclick="closeJatinModal()">I Promise, Let Me In! 🤞</button>
       </div>
@@ -2765,18 +2785,41 @@
       resumeBackgroundMusic();
     }
 
-    // --- JATIN LETTER MODAL LOGIC ---
+    // --- SOMETHING FOR YOU & JATIN LETTER MODALS LOGIC ---
     document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
-        const jatinModal = document.getElementById('jatin-letter-modal');
-        if (jatinModal) {
-          jatinModal.style.display = 'flex';
+        const somethingModal = document.getElementById('something-for-you-modal');
+        if (somethingModal) {
+          somethingModal.style.display = 'flex';
           setTimeout(() => {
-            jatinModal.classList.add('active');
+            somethingModal.classList.add('active');
           }, 50);
+        } else {
+          openJatinModal();
         }
       }, 800);
     });
+
+    function closeSomethingForYouModal() {
+      const somethingModal = document.getElementById('something-for-you-modal');
+      if (somethingModal) {
+        somethingModal.classList.remove('active');
+        setTimeout(() => {
+          somethingModal.style.display = 'none';
+          openJatinModal();
+        }, 400);
+      }
+    }
+
+    function openJatinModal() {
+      const jatinModal = document.getElementById('jatin-letter-modal');
+      if (jatinModal) {
+        jatinModal.style.display = 'flex';
+        setTimeout(() => {
+          jatinModal.classList.add('active');
+        }, 50);
+      }
+    }
 
     function closeJatinModal() {
       const jatinModal = document.getElementById('jatin-letter-modal');
